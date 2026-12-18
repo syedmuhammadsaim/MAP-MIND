@@ -359,7 +359,7 @@ p {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   flex-shrink: 0;
   color: var(--ink);
   font-size: 17px;
