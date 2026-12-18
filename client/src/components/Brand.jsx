@@ -10,9 +10,9 @@ export default function Brand({ to = '/', compact = false, className = '' }) {
         <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
           <defs>
             <linearGradient id={gradientId} x1="5" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#5eead4" />
-              <stop offset="0.45" stopColor="#10b981" />
-              <stop offset="1" stopColor="#065f46" />
+              <stop stopColor="#2dd4bf" />
+              <stop offset="0.5" stopColor="#0ea5e9" />
+              <stop offset="1" stopColor="#0369a1" />
             </linearGradient>
             <radialGradient id={glowId} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12 9) rotate(45) scale(26)">
               <stop stopColor="#ffffff" stopOpacity="0.38" />
@@ -31,8 +31,8 @@ export default function Brand({ to = '/', compact = false, className = '' }) {
           <circle cx="18" cy="9" r="2.7" fill="#ffffff" />
           <circle cx="9.6" cy="25" r="2.7" fill="#ffffff" />
           <circle cx="26.4" cy="25" r="2.7" fill="#ffffff" />
-          <circle cx="18" cy="18" r="3.2" fill="#fbbf24" />
-          <circle cx="17.2" cy="17.2" r="1" fill="#fef3c7" />
+          <circle cx="18" cy="18" r="3.4" fill="#ffffff" />
+          <circle cx="18" cy="18" r="1.7" fill="#0ea5e9" />
         </svg>
       </span>
       {!compact && (
