@@ -177,7 +177,7 @@
   flex-direction: column;
   gap: 20px;
   flex-shrink: 0;
-  width: 248px;
+  width: 260px;
   padding: 18px 16px 16px;
   overflow-y: auto;
   border-right: 1px solid var(--border);
@@ -220,23 +220,26 @@
 
 .node-palette {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
 }
 
 .node-palette-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
-  padding: 7px 7px;
+  padding: 7px 6px;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: #ffffff;
   color: var(--ink-soft);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
+  line-height: 1.2;
   text-align: left;
+  white-space: nowrap;
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
@@ -251,11 +254,23 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
   background: var(--surface-muted);
   color: var(--ink-soft);
+}
+
+.node-palette-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.node-palette-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .node-palette-btn--start .node-palette-icon,
@@ -281,6 +296,8 @@
 
 .node-palette-plus {
   flex-shrink: 0;
+  width: 13px;
+  height: 13px;
   margin-left: auto;
   color: var(--muted-light);
 }
@@ -1516,7 +1533,7 @@
   }
 
   .workspace-sidebar {
-    width: 236px;
+    width: 250px;
   }
 }
 

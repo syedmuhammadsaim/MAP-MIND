@@ -27,7 +27,7 @@ MAP-MIND is an AI visual planning workspace. It turns a plain-language idea into
 ## Setup
 
 1. Create the `MAPMIND_DB` database in SQL Server and apply the migration in `server/Migrations` (for example, run `dotnet ef database update` inside `server/`). The default connection string uses local SQL Server with Windows authentication.
-2. Set the `GEMINI_API_KEY` environment variable on the machine that runs the API. Optionally set `GEMINI_MODEL` (default: `gemini-2.5-flash`). Never commit real keys.
+2. Add your Gemini API key. Copy `server/appsettings.Local.example.json` to `server/appsettings.Local.json`, then paste your key into `Gemini:ApiKey`. This local file is ignored by Git. Alternatively, set the `GEMINI_API_KEY` environment variable (it overrides the local file), and optionally `GEMINI_MODEL` (default: `gemini-2.5-flash`). Restart the API after changing the key. Never commit real keys. Get a key from Google AI Studio: https://aistudio.google.com/app/apikey
 3. Install and build the client:
 
    ```bash

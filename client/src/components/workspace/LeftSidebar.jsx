@@ -37,7 +37,7 @@ export default function LeftSidebar({ open, onAddNode, onAutoLayout, onFitView, 
                 <span className="node-palette-icon">
                   <Icon size={15} />
                 </span>
-                <span>{definition.label}</span>
+                <span className="node-palette-label">{definition.label}</span>
                 <Plus size={14} className="node-palette-plus" />
               </button>
             );
