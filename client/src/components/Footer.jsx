@@ -39,7 +39,7 @@ export default function Footer() {
 
       <div className="container footer-bottom">
         <span>
-          © {new Date().getFullYear()} <strong>CODE-SCOPE Foundation</strong>. All Rights Reserved.
+          © {new Date().getFullYear()} <strong>MAP-MIND</strong>. All Rights Reserved.
         </span>
         <a
           href="https://github.com/syedmuhammadsaim/MAP-MIND"
