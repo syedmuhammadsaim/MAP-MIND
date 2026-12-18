@@ -374,9 +374,16 @@ p {
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  background: linear-gradient(145deg, #10b981 0%, #047857 100%);
+  background: linear-gradient(145deg, #34d399 0%, #10b981 48%, #047857 100%);
   color: #ffffff;
-  box-shadow: 0 8px 16px -9px rgba(4, 120, 87, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 9px 18px -9px rgba(4, 120, 87, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.brand-mark svg {
+  filter: drop-shadow(0 1px 1px rgba(4, 120, 87, 0.45));
 }
 
 .brand-word {
