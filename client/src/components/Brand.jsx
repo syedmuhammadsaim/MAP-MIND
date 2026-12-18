@@ -9,30 +9,29 @@ export default function Brand({ to = '/', compact = false, className = '' }) {
       <span className="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
           <defs>
-            <linearGradient id={gradientId} x1="5" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#2dd4bf" />
-              <stop offset="0.5" stopColor="#0ea5e9" />
-              <stop offset="1" stopColor="#0369a1" />
+            <linearGradient id={gradientId} x1="3" y1="2" x2="33" y2="34" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#22d3ee" />
+              <stop offset="0.5" stopColor="#3b82f6" />
+              <stop offset="1" stopColor="#4338ca" />
             </linearGradient>
-            <radialGradient id={glowId} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12 9) rotate(45) scale(26)">
-              <stop stopColor="#ffffff" stopOpacity="0.38" />
+            <radialGradient id={glowId} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(11 8) rotate(45) scale(28)">
+              <stop stopColor="#ffffff" stopOpacity="0.34" />
               <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <circle cx="18" cy="18" r="16" fill={`url(#${gradientId})`} />
-          <circle cx="18" cy="18" r="16" fill={`url(#${glowId})`} />
-          <circle cx="18" cy="18" r="15.2" stroke="#ffffff" strokeOpacity="0.22" strokeWidth="1.2" />
+          <rect x="2" y="2" width="32" height="32" rx="9" fill={`url(#${gradientId})`} />
+          <rect x="2" y="2" width="32" height="32" rx="9" fill={`url(#${glowId})`} />
+          <rect x="2.6" y="2.6" width="30.8" height="30.8" rx="8.4" stroke="#ffffff" strokeOpacity="0.25" strokeWidth="1.2" />
           <path
-            d="M18 18 18 9.5M18 18 10 24.5M18 18 26 24.5"
+            d="M18 14.2v3.3M12 22.6v-1.8c0-1.8 1.4-3.2 3.2-3.2h5.6c1.8 0 3.2 1.4 3.2 3.2v1.8"
             stroke="#ffffff"
-            strokeWidth="2.1"
+            strokeWidth="1.8"
             strokeLinecap="round"
+            strokeLinejoin="round"
           />
-          <circle cx="18" cy="9" r="2.7" fill="#ffffff" />
-          <circle cx="9.6" cy="25" r="2.7" fill="#ffffff" />
-          <circle cx="26.4" cy="25" r="2.7" fill="#ffffff" />
-          <circle cx="18" cy="18" r="3.4" fill="#ffffff" />
-          <circle cx="18" cy="18" r="1.7" fill="#0ea5e9" />
+          <rect x="12.4" y="8" width="11.2" height="6.2" rx="2.4" fill="#ffffff" />
+          <rect x="8" y="22.4" width="8.2" height="6" rx="2.4" fill="#ffffff" />
+          <rect x="19.8" y="22.4" width="8.2" height="6" rx="2.4" fill="#ffffff" />
         </svg>
       </span>
       {!compact && (
