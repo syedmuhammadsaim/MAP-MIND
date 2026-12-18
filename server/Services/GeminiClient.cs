@@ -10,7 +10,7 @@ namespace MapMind.Api.Services;
 /// </summary>
 public class GeminiClient
 {
-    private const string DefaultModel = "gemini-2.5-flash";
+    private const string DefaultModel = "gemini-3.5-flash-lite";
     private const int MaxAttempts = 2;
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
