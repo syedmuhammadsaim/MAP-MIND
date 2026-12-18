@@ -10,9 +10,9 @@ export default function Brand({ to = '/', compact = false, className = '' }) {
         <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
           <defs>
             <linearGradient id={gradientId} x1="3" y1="2" x2="33" y2="34" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#bef264" />
-              <stop offset="0.45" stopColor="#22c55e" />
-              <stop offset="1" stopColor="#15803d" />
+              <stop stopColor="#f0abfc" />
+              <stop offset="0.45" stopColor="#d946ef" />
+              <stop offset="1" stopColor="#a21caf" />
             </linearGradient>
             <radialGradient id={glowId} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(11 8) rotate(45) scale(28)">
               <stop stopColor="#ffffff" stopOpacity="0.45" />
