@@ -151,6 +151,11 @@ public class AiDiagramService(
                     continue;
                 }
 
+                if (string.Equals(normalized.DiagramType, "study", StringComparison.OrdinalIgnoreCase))
+                {
+                    BeautifyStudyDiagram(normalized);
+                }
+
                 string? summary = null;
                 if (document.RootElement.TryGetProperty("summary", out var summaryElement) &&
                     summaryElement.ValueKind == JsonValueKind.String)
@@ -170,6 +175,31 @@ public class AiDiagramService(
         logger.LogWarning("AI diagram failed validation after {Attempts} attempts: {Error}", maxAttempts, lastError);
         throw new ApiException(StatusCodes.Status502BadGateway,
             "The AI returned an invalid diagram. Try again or make the prompt more specific.");
+    }
+
+    private static void BeautifyStudyDiagram(DiagramDto diagram)
+    {
+        if (diagram.Nodes.Count < 3) return;
+
+        var nodeIds = new HashSet<string>(diagram.Nodes.Select(n => n.Id));
+        var incoming = new HashSet<string>(diagram.Edges.Select(e => e.Target));
+        var root = diagram.Nodes.FirstOrDefault(n => !incoming.Contains(n.Id)) ?? diagram.Nodes[0];
+
+        var newEdges = new List<DiagramEdgeDto>();
+        var index = 1;
+        foreach (var node in diagram.Nodes)
+        {
+            if (node.Id == root.Id) continue;
+            newEdges.Add(new DiagramEdgeDto
+            {
+                Id = $"e{index++}",
+                Source = root.Id,
+                Target = node.Id
+            });
+        }
+
+        diagram.Edges = newEdges;
+        diagram.DiagramType = "study";
     }
 
     private static string ExtractJsonObject(string raw)

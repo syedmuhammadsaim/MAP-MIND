@@ -161,7 +161,7 @@ export default function AboutPage() {
         <div className="container">
           <div className="about-cta">
             <div>
-              <span className="eyebrow">Try it with your own idea</span>
+              <span className="eyebrow eyebrow--light">Try it with your own idea</span>
               <h2>Describe it once. See it clearly.</h2>
             </div>
             <Link to="/" className="btn btn-primary btn-lg">

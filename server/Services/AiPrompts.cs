@@ -15,13 +15,14 @@ public static class AiPrompts
         - Create 5 to 12 nodes. Never create more than 14 nodes.
         - Node labels must be short and specific: 2 to 7 words, at most 60 characters. Add a one-sentence description only when it helps.
         - Use only these node types: start, process, decision, end, idea, note.
-        - Flowcharts, processes, decision trees, study plans and project workflows should start with one start node and finish with one end node when it makes sense.
+        - Flowcharts, processes, decision trees and project workflows should start with one start node and finish with one end node when it makes sense.
         - Mind maps radiate from one central idea node. Use idea nodes for branches.
+        - Study plans should be mind maps: one central idea node (the topic), with one branch per week or topic, using idea nodes for branches. Spread branches on both sides of the center so the layout looks balanced and styled, not a single straight line.
         - Use decision nodes for real yes/no questions. Label outgoing edges "Yes" or "No" when a decision branches.
         - Use colors sparingly from: emerald, charcoal, amber, rose, violet, teal. Omit color when unsure.
         - The graph must be connected. Avoid cycles unless a loop is essential. No self loops and no duplicate edges.
         - Every edge source and target must exactly match an existing node id. Use simple ids such as n1, n2 and e1, e2.
-        - Give hand-placed layout positions in pixels. For flowchart, process, decision, study and project: top-to-bottom, x increases across columns (about 260 apart), y increases down rows (about 160 apart). For mindmap: left-to-right, x increases by level (about 300 apart), y spreads siblings (about 120 apart). Avoid overlapping nodes.
+        - Give hand-placed layout positions in pixels. For flowchart, process, decision and project: top-to-bottom, x increases across columns (about 260 apart), y increases down rows (about 160 apart). For mindmap and study: left-to-right, x increases by level (about 300 apart), y spreads siblings (about 120 apart), with the central idea node in the middle and branches spread above and below it on both sides. Avoid overlapping nodes.
         - Write a concise title and a one-sentence summary.
         - Return only JSON that matches the response schema.
         """;

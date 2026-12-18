@@ -11,7 +11,7 @@ const VERTICAL_GAP = 66;
 export function layoutDiagram(nodes = [], edges = [], diagramType = 'flowchart') {
   if (!nodes.length) return { nodes: [], edges: edges || [] };
 
-  const horizontal = diagramType === 'mindmap';
+  const horizontal = diagramType === 'mindmap' || diagramType === 'study';
   const nodeIds = new Set(nodes.map((node) => node.id));
   const validEdges = (edges || []).filter(
     (edge) => nodeIds.has(edge.source) && nodeIds.has(edge.target) && edge.source !== edge.target
@@ -84,24 +84,62 @@ export function layoutDiagram(nodes = [], edges = [], diagramType = 'flowchart')
     layers[layerIndex].sort((a, b) => score(a) - score(b) || inputOrder.get(a.id) - inputOrder.get(b.id));
   }
 
+  // For horizontal mind maps, split children of the center node across left and right sides.
+  const sideMap = new Map();
+  if (horizontal) {
+    for (let layerIndex = 0; layerIndex < layers.length; layerIndex += 1) {
+      for (const node of layers[layerIndex]) {
+        if (sideMap.has(node.id)) continue;
+        const parents = validEdges.filter((edge) => edge.target === node.id).map((edge) => edge.source);
+        if (parents.length === 0) {
+          sideMap.set(node.id, 0);
+        } else {
+          const parent = parents[0];
+          const parentSide = sideMap.get(parent) ?? 0;
+          if (parentSide === 0) {
+            const siblings = validEdges.filter((edge) => edge.source === parent).map((edge) => edge.target);
+            const siblingIndex = siblings.indexOf(node.id);
+            sideMap.set(node.id, siblingIndex % 2 === 0 ? 1 : -1);
+          } else {
+            sideMap.set(node.id, parentSide);
+          }
+        }
+      }
+    }
+  }
+
   const positions = new Map();
-  layers.forEach((layer, layerIndex) => {
-    const count = layer.length;
-    layer.forEach((node, index) => {
-      const offset = index - (count - 1) / 2;
-      if (horizontal) {
-        positions.set(node.id, {
-          x: layerIndex * (NODE_WIDTH + HORIZONTAL_GAP),
-          y: offset * (NODE_HEIGHT + VERTICAL_GAP)
-        });
-      } else {
-        positions.set(node.id, {
-          x: offset * (NODE_WIDTH + HORIZONTAL_GAP),
-          y: layerIndex * (NODE_HEIGHT + VERTICAL_GAP)
+  if (horizontal) {
+    layers.forEach((layer, layerIndex) => {
+      const groups = new Map();
+      for (const node of layer) {
+        const side = sideMap.get(node.id) ?? 0;
+        if (!groups.has(side)) groups.set(side, []);
+        groups.get(side).push(node);
+      }
+      for (const [side, groupNodes] of groups) {
+        const count = groupNodes.length;
+        groupNodes.forEach((node, index) => {
+          const offset = index - (count - 1) / 2;
+          const depth = layerIndex === 0 ? 0 : layerIndex;
+          const x = side === 0 ? 0 : side * depth * (NODE_WIDTH + HORIZONTAL_GAP);
+          const y = offset * (NODE_HEIGHT + VERTICAL_GAP);
+          positions.set(node.id, { x: Math.round(x), y: Math.round(y) });
         });
       }
     });
-  });
+  } else {
+    layers.forEach((layer, layerIndex) => {
+      const count = layer.length;
+      layer.forEach((node, index) => {
+        const offset = index - (count - 1) / 2;
+        positions.set(node.id, {
+          x: Math.round(offset * (NODE_WIDTH + HORIZONTAL_GAP)),
+          y: Math.round(layerIndex * (NODE_HEIGHT + VERTICAL_GAP))
+        });
+      });
+    });
+  }
 
   return {
     nodes: nodes.map((node) => ({
