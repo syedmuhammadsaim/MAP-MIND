@@ -10,9 +10,9 @@ namespace MapMind.Api.Services;
 /// </summary>
 public class GeminiClient
 {
-    private const string DefaultModel = "gemini-3.5-flash-lite";
-    private const int MaxAttempts = 3;
-    private static readonly string[] FallbackModels = ["gemini-3.5-flash", "gemini-3.1-flash-lite"];
+    private const string DefaultModel = "gemini-3.1-flash-lite";
+    private const int MaxAttempts = 2;
+    private static readonly string[] FallbackModels = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
@@ -71,7 +71,7 @@ public class GeminiClient
                         {
                             temperature = 0.35,
                             topP = 0.9,
-                            maxOutputTokens = 4096,
+                            maxOutputTokens = 2048,
                             responseMimeType = "application/json",
                             responseSchema
                         }
