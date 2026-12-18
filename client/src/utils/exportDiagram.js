@@ -294,7 +294,6 @@ export async function exportDiagram(format, { nodes, edges, title, diagramType }
   }
 
   const pngBlob = await rasterizeSvg(built, 2);
-
   if (format === 'png') {
     downloadBlob(pngBlob, `${filename}.png`);
     return;
