@@ -1,4 +1,4 @@
-const CACHE_NAME = 'map-mind-v1';
+const CACHE_NAME = 'map-mind-v2';
 const PRECACHE = ['/', '/manifest.json', '/favicon.svg', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -20,6 +20,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Never cache API responses: project lists and saves must always be fresh.
+  if (url.pathname.startsWith('/api')) return;
   event.respondWith(
     caches.match(req).then((cached) => {
       const network = fetch(req)

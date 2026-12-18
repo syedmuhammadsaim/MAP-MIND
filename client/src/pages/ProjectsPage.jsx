@@ -105,6 +105,19 @@ export default function ProjectsPage() {
     return () => window.clearTimeout(timer);
   }, [search]);
 
+  // Refresh the list when the tab becomes visible again, so newly saved projects appear without a manual reload.
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === 'visible') setReloadNonce((value) => value + 1);
+    };
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('focus', refresh);
+    return () => {
+      document.removeEventListener('visibilitychange', refresh);
+      window.removeEventListener('focus', refresh);
+    };
+  }, []);
+
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
