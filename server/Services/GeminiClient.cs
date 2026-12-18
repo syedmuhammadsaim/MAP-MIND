@@ -11,7 +11,8 @@ namespace MapMind.Api.Services;
 public class GeminiClient
 {
     private const string DefaultModel = "gemini-3.5-flash-lite";
-    private const int MaxAttempts = 2;
+    private const int MaxAttempts = 3;
+    private static readonly string[] FallbackModels = ["gemini-3.5-flash", "gemini-3.1-flash-lite"];
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
@@ -40,83 +41,116 @@ public class GeminiClient
                 "AI is not configured. Add a GEMINI_API_KEY to the server environment, then restart the API.");
         }
 
-        for (var attempt = 1; attempt <= MaxAttempts; attempt++)
+        var modelsToTry = new List<string> { model };
+        foreach (var fallback in FallbackModels)
         {
-            try
-            {
-                using var request = new HttpRequestMessage(HttpMethod.Post,
-                    $"https://generativelanguage.googleapis.com/v1beta/models/{Uri.EscapeDataString(model)}:generateContent");
-                request.Headers.TryAddWithoutValidation("x-goog-api-key", apiKey);
+            if (!modelsToTry.Any(m => string.Equals(m, fallback, StringComparison.OrdinalIgnoreCase)))
+                modelsToTry.Add(fallback);
+        }
 
-                var body = new
+        ApiException? lastError = null;
+
+        foreach (var currentModel in modelsToTry)
+        {
+            for (var attempt = 1; attempt <= MaxAttempts; attempt++)
+            {
+                try
                 {
-                    systemInstruction = new { parts = new[] { new { text = systemPrompt } } },
-                    contents = new[]
+                    using var request = new HttpRequestMessage(HttpMethod.Post,
+                        $"https://generativelanguage.googleapis.com/v1beta/models/{Uri.EscapeDataString(currentModel)}:generateContent");
+                    request.Headers.TryAddWithoutValidation("x-goog-api-key", apiKey);
+
+                    var body = new
                     {
-                        new { role = "user", parts = new[] { new { text = userPrompt } } }
-                    },
-                    generationConfig = new
+                        systemInstruction = new { parts = new[] { new { text = systemPrompt } } },
+                        contents = new[]
+                        {
+                            new { role = "user", parts = new[] { new { text = userPrompt } } }
+                        },
+                        generationConfig = new
+                        {
+                            temperature = 0.35,
+                            topP = 0.9,
+                            maxOutputTokens = 4096,
+                            responseMimeType = "application/json",
+                            responseSchema
+                        }
+                    };
+                    request.Content = JsonContent.Create(body);
+
+                    using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+                    var raw = await response.Content.ReadAsStringAsync(cancellationToken);
+
+                    if (response.IsSuccessStatusCode)
                     {
-                        temperature = 0.35,
-                        topP = 0.9,
-                        maxOutputTokens = 4096,
-                        responseMimeType = "application/json",
-                        responseSchema
+                        return ExtractText(raw);
                     }
-                };
-                request.Content = JsonContent.Create(body);
 
-                using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
-                var raw = await response.Content.ReadAsStringAsync(cancellationToken);
+                    var (apiStatus, apiMessage) = ReadApiError(raw);
+                    logger.LogWarning("Gemini request failed with HTTP {StatusCode} ({ApiStatus}) on {Model}: {ApiMessage}",
+                        (int)response.StatusCode, apiStatus, currentModel, apiMessage);
 
-                if (response.IsSuccessStatusCode)
-                {
-                    return ExtractText(raw);
+                    var retryable = (int)response.StatusCode >= 500 || response.StatusCode == HttpStatusCode.TooManyRequests || response.StatusCode == HttpStatusCode.NotFound;
+                    var mapped = MapApiError(response.StatusCode, apiStatus, apiMessage);
+                    lastError = mapped;
+
+                    if (retryable && attempt < MaxAttempts)
+                    {
+                        await Task.Delay(800 * attempt, cancellationToken);
+                        continue;
+                    }
+
+                    if (retryable)
+                    {
+                        break;
+                    }
+
+                    throw mapped;
                 }
-
-                var (apiStatus, apiMessage) = ReadApiError(raw);
-                logger.LogWarning("Gemini request failed with HTTP {StatusCode} ({ApiStatus}): {ApiMessage}",
-                    (int)response.StatusCode, apiStatus, apiMessage);
-
-                if ((int)response.StatusCode >= 500 && attempt < MaxAttempts)
+                catch (ApiException ex)
                 {
-                    await Task.Delay(500 * attempt, cancellationToken);
-                    continue;
+                    lastError = ex;
+                    if (ex.StatusCode >= 500 || ex.StatusCode == 429)
+                    {
+                        if (attempt < MaxAttempts)
+                        {
+                            await Task.Delay(800 * attempt, cancellationToken);
+                            continue;
+                        }
+                        break;
+                    }
+                    throw;
                 }
-
-                throw MapApiError(response.StatusCode, apiStatus, apiMessage);
-            }
-            catch (ApiException)
-            {
-                throw;
-            }
-            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-            {
-                throw;
-            }
-            catch (TaskCanceledException)
-            {
-                if (attempt < MaxAttempts)
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
                 {
-                    await Task.Delay(400, cancellationToken);
-                    continue;
+                    throw;
                 }
-                throw new ApiException(StatusCodes.Status504GatewayTimeout, "The AI request timed out. Try again.");
-            }
-            catch (HttpRequestException ex)
-            {
-                logger.LogWarning(ex, "Could not reach the Gemini API.");
-                if (attempt < MaxAttempts)
+                catch (TaskCanceledException)
                 {
-                    await Task.Delay(500 * attempt, cancellationToken);
-                    continue;
+                    lastError = new ApiException(StatusCodes.Status504GatewayTimeout, "The AI request timed out. Try again.");
+                    if (attempt < MaxAttempts)
+                    {
+                        await Task.Delay(400, cancellationToken);
+                        continue;
+                    }
+                    break;
                 }
-                throw new ApiException(StatusCodes.Status504GatewayTimeout,
-                    "Could not reach the AI service. Check the server's internet connection and try again.");
+                catch (HttpRequestException ex)
+                {
+                    logger.LogWarning(ex, "Could not reach the Gemini API on {Model}.", currentModel);
+                    lastError = new ApiException(StatusCodes.Status504GatewayTimeout,
+                        "Could not reach the AI service. Check the server's internet connection and try again.");
+                    if (attempt < MaxAttempts)
+                    {
+                        await Task.Delay(800 * attempt, cancellationToken);
+                        continue;
+                    }
+                    break;
+                }
             }
         }
 
-        throw new ApiException(StatusCodes.Status502BadGateway, "The AI service is temporarily unavailable. Try again later.");
+        throw lastError ?? new ApiException(StatusCodes.Status502BadGateway, "The AI service is temporarily unavailable. Try again later.");
     }
 
     private string ExtractText(string raw)
