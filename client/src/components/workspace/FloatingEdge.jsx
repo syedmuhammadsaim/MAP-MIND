@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { BaseEdge, EdgeLabelRenderer, useInternalNode } from '@xyflow/react';
 import { EDGE_COLOR } from '../../utils/diagram';
 
-const EDGE_SELECTED_COLOR = '#059669';
+const EDGE_SELECTED_COLOR = '#34d399';
 
 function boundaryPoint(node, otherNode) {
   const width = node.measured?.width ?? 208;

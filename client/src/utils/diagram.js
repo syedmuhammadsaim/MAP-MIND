@@ -6,7 +6,7 @@ import {
   NODE_TYPE_VALUES
 } from './constants';
 
-export const EDGE_COLOR = '#64748b';
+export const EDGE_COLOR = '#cbd5e1';
 
 let idCounter = 0;
 
