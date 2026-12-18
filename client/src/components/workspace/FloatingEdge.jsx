@@ -1,4 +1,8 @@
+import { useId } from 'react';
 import { BaseEdge, EdgeLabelRenderer, useInternalNode } from '@xyflow/react';
+import { EDGE_COLOR } from '../../utils/diagram';
+
+const EDGE_SELECTED_COLOR = '#059669';
 
 function boundaryPoint(node, otherNode) {
   const width = node.measured?.width ?? 208;
@@ -25,9 +29,10 @@ function boundaryPoint(node, otherNode) {
  * A curved connection that starts and ends on node borders. It works for every
  * layout direction without depending on fixed handle positions.
  */
-export default function FloatingEdge({ id, source, target, data, style, selected, markerEnd }) {
+export default function FloatingEdge({ id, source, target, data, style, selected }) {
   const sourceNode = useInternalNode(source);
   const targetNode = useInternalNode(target);
+  const markerId = `mm-edge-arrow-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   if (!sourceNode || !targetNode) return null;
 
@@ -50,18 +55,33 @@ export default function FloatingEdge({ id, source, target, data, style, selected
   const labelX = (start.x + 3 * control1.x + 3 * control2.x + end.x) / 8;
   const labelY = (start.y + 3 * control1.y + 3 * control2.y + end.y) / 8;
   const label = data?.label ?? '';
+  const edgeColor = selected ? EDGE_SELECTED_COLOR : EDGE_COLOR;
 
   return (
     <>
+      <defs>
+        <marker
+          id={markerId}
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="6.5"
+          markerHeight="6.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 0 L 10 5 L 0 10 z" fill={edgeColor} />
+        </marker>
+      </defs>
       <BaseEdge
         id={id}
         path={path}
-        markerEnd={markerEnd}
+        markerEnd={`url(#${markerId})`}
         interactionWidth={24}
         style={{
           ...style,
-          stroke: selected ? '#059669' : '#94a3b8',
-          strokeWidth: selected ? 2.4 : 1.8
+          stroke: edgeColor,
+          strokeWidth: selected ? 2.6 : 2.2,
+          strokeLinecap: 'round'
         }}
       />
       {label && (

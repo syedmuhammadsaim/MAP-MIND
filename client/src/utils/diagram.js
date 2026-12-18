@@ -6,6 +6,8 @@ import {
   NODE_TYPE_VALUES
 } from './constants';
 
+export const EDGE_COLOR = '#64748b';
+
 let idCounter = 0;
 
 export function makeId(prefix = 'id') {
@@ -33,7 +35,7 @@ export function createFlowEdge(source, target, label = '', id = makeId('e')) {
     target,
     type: 'floating',
     data: { label: label || '' },
-    markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18, color: '#94a3b8' }
+    markerEnd: { type: MarkerType.ArrowClosed, width: 16, height: 16, color: EDGE_COLOR }
   };
 }
 

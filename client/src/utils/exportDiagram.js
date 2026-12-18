@@ -3,7 +3,7 @@ import { slugifyFilename } from './diagram';
 
 const NODE_WIDTH = 208;
 const FONT_STACK = "Manrope, 'Segoe UI', Arial, sans-serif";
-const EDGE_COLOR = '#94a3b8';
+const EDGE_COLOR = '#64748b';
 
 function xmlEscape(value) {
   return String(value ?? '')
@@ -167,7 +167,7 @@ export function buildDiagramSvg({ nodes = [], edges = [], title = 'Untitled diag
     const target = byId.get(String(edge.target));
     if (!source || !target || source.id === target.id) continue;
     const geometry = edgeGeometry(source, target);
-    svg += `<path d="${geometry.path}" fill="none" stroke="${EDGE_COLOR}" stroke-width="1.8" stroke-linecap="round" marker-end="url(#mm-arrow)"/>\n`;
+    svg += `<path d="${geometry.path}" fill="none" stroke="${EDGE_COLOR}" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mm-arrow)"/>\n`;
 
     const label = String(edge.data?.label ?? edge.label ?? '').trim();
     if (label) {

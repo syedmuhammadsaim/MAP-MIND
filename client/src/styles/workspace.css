@@ -397,6 +397,10 @@
   background: var(--bg-subtle);
 }
 
+.workspace-flow .react-flow__background {
+  background-color: var(--bg-subtle);
+}
+
 .workspace-flow .react-flow__pane {
   cursor: grab;
 }
@@ -461,7 +465,7 @@
 
 .workspace-flow .react-flow__connection-path {
   stroke: var(--emerald);
-  stroke-width: 2;
+  stroke-width: 2.2;
 }
 
 /* Custom diagram node */

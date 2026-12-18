@@ -692,7 +692,7 @@ function WorkspaceInner() {
               edgeTypes={edgeTypes}
               connectionMode={ConnectionMode.Loose}
               connectionRadius={28}
-              connectionLineStyle={{ stroke: '#10b981', strokeWidth: 2 }}
+              connectionLineStyle={{ stroke: '#059669', strokeWidth: 2.2 }}
               deleteKeyCode={['Backspace', 'Delete']}
               fitView
               fitViewOptions={{ padding: 0.25, maxZoom: 1.05 }}
@@ -701,7 +701,7 @@ function WorkspaceInner() {
               proOptions={{ hideAttribution: true }}
               className="workspace-flow"
             >
-              <Background variant={BackgroundVariant.Dots} gap={22} size={1.4} color="#d4d4d8" />
+              <Background variant={BackgroundVariant.Dots} gap={22} size={1.4} color="#d4d4d8" bgColor="#fafafa" />
               <Controls showInteractive={false} position="bottom-left" className="flow-controls" />
               <MiniMap
                 pannable
