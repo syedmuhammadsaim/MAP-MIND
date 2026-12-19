@@ -76,8 +76,12 @@
 
 ---
 
+<br />
+
 <a id="features"></a>
 ## ✨ All-in-One Visual Planning Capabilities
+
+<br />
 
 | Module | What MAP-MIND Does |
 | :--- | :--- |
@@ -94,8 +98,12 @@
 
 ---
 
+<br />
+
 <a id="architecture"></a>
 ## 🏗️ System Architecture & API Endpoints
+
+<br />
 
 | Endpoint / File | Method | Responsibility |
 | :--- | :---: | :--- |
@@ -113,8 +121,12 @@
 
 ---
 
+<br />
+
 <a id="how-it-works"></a>
 ## 🧠 How MAP-MIND Works
+
+<br />
 
 1. **Prompt to structure:** The server builds a strict prompt and JSON schema, then calls the Gemini `generateContent` API on the server side. The API key never reaches the browser.
 2. **Model resilience:** `GeminiClient` tries the configured model, then fallback models, with retries and a token limit so transient demand errors do not break generation.
@@ -123,39 +135,71 @@
 5. **Guest isolation:** The browser generates a guest id stored in `localStorage` and sends it as `X-Guest-Id`. The API scopes every project query to that id.
 6. **Safe exports:** One SVG builder feeds SVG, PNG and PDF export so layout, text and connections stay identical across formats.
 
+<br />
+
 > **Note:** AI features need a Gemini API key configured on the server. Even without it, the editor, projects and exports still work.
 
 <br />
 
 ---
 
+<br />
+
 <a id="quick-start"></a>
 ## 🚀 Quick Start & Installation
 
+<br />
+
 ### 📋 Prerequisites
+
+<br />
+
 * **.NET 10 SDK**
 * **Node.js 20+** and npm
 * **Microsoft SQL Server** with a local `MAPMIND_DB` database (local development)
 * **Gemini API key** for AI features ([Google AI Studio](https://aistudio.google.com/app/apikey))
 
+<br />
+
 ### 1. Clone the Repository
+
+<br />
+
 ```bash
 git clone https://github.com/syedmuhammadsaim/MAP-MIND.git
 cd MAP-MIND
 ```
 
+<br />
+
 ### 2. Configure the Database
+
+<br />
+
 Create the `MAPMIND_DB` database in SQL Server and apply the migration:
+
+<br />
+
 ```bash
 cd server
 dotnet ef database update
 cd ..
 ```
 
+<br />
+
 ### 3. Add the Gemini API Key
+
+<br />
+
 Copy `server/appsettings.Local.example.json` to `server/appsettings.Local.json` and paste your key into `Gemini:ApiKey`. This file is ignored by Git. Alternatively set the `GEMINI_API_KEY` environment variable (it overrides the local file), and optionally `GEMINI_MODEL`.
 
+<br />
+
 ### 4. Install and Build the Client
+
+<br />
+
 ```bash
 cd client
 npm install
@@ -163,14 +207,26 @@ npm run build
 cd ..
 ```
 
+<br />
+
 ### 5. Run the App
+
+<br />
+
 Double-click **`start.bat`**. It starts the API on port `5080` and the client preview on `127.0.0.1:4173`, then opens Chrome. Logs go to `server/server.log` and `client/client.log`.
 
+<br />
+
 For development, run both separately:
+
+<br />
+
 ```bash
 dotnet run --project server/MapMind.Api.csproj --launch-profile http
 cd client && npm run dev
 ```
+
+<br />
 
 Open **`http://127.0.0.1:5173`** in your browser!
 
@@ -178,8 +234,12 @@ Open **`http://127.0.0.1:5173`** in your browser!
 
 ---
 
+<br />
+
 <a id="structure"></a>
 ## 📂 Complete Project Structure
+
+<br />
 
 ```text
 MAP-MIND/
@@ -215,19 +275,32 @@ MAP-MIND/
 
 ---
 
+<br />
+
 <a id="deploy"></a>
 ## 🌐 Deployment & SEO Setup
 
+<br />
+
 The repo ships a multi-stage `Dockerfile` that builds the React client, publishes the .NET API and serves both from one container. Production uses SQLite on a persistent Railway volume at `/data`; local development keeps SQL Server.
 
+<br />
+
 ### 1. Deploy on Railway
+
+<br />
+
 1. Open [railway.com](https://railway.com) → **New Project** → **Deploy from GitHub repo** (or run `railway up` from the CLI).
 2. Railway reads `railway.json` and builds the `Dockerfile`.
 3. Add a volume mounted at `/data` so the SQLite database persists across deploys.
 4. **Settings → Networking → Generate Domain** to get `https://<name>.up.railway.app`.
 5. HTTPS is handled by Railway automatically.
 
+<br />
+
 ### 2. Environment variables
+
+<br />
 
 | Key | Value | Why it matters |
 | :--- | :--- | :--- |
@@ -236,14 +309,24 @@ The repo ships a multi-stage `Dockerfile` that builds the React client, publishe
 | `ConnectionStrings__DefaultConnection` | `Data Source=/data/mapmind.db` | SQLite database path in the container (set in the Dockerfile). If it contains `Server=`, the API uses SQL Server instead. |
 | `ASPNETCORE_ENVIRONMENT` | `Production` | Production mode (set in the Dockerfile). |
 
+<br />
+
 ### 3. Get indexed by Google
+
+<br />
+
 1. [Google Search Console](https://search.google.com/search-console) → **Add property** → **URL prefix** → paste the live URL.
 2. Verify with the HTML file/HTML tag method (`client/public/google*.html` or a meta tag in `client/index.html`).
 3. **Sitemaps** → submit `https://map-mind-production.up.railway.app/sitemap.xml`.
 4. **URL Inspection** → paste each page → **Request indexing**.
 5. Wait until Search Console → Pages reports the URLs as indexed.
 
+<br />
+
 ### 4. SEO already built into the app
+
+<br />
+
 - Rich `<title>`, unique meta description and canonical URL per route (`useSeo` hook + static `index.html`)
 - Open Graph + Twitter `summary_large_image` card with generated `client/public/og-image.png`
 - Schema.org `WebSite`, `WebApplication` and `Organization` JSON-LD
@@ -251,11 +334,15 @@ The repo ships a multi-stage `Dockerfile` that builds the React client, publishe
 - `/llms.txt` and `/llm.txt` for AI crawlers
 - Installable PWA manifest, favicon and Apple touch icon
 
+<br />
+
 **Post-deploy checklist (free, high impact):** put the live URL in the GitHub repo's *Website* field and as the first README badge, add topics (`ai`, `diagram-generator`, `flowchart`, `mind-map`, `study-plan`, `react`, `vite`, `aspnet-core`, `dotnet`, `gemini-api`, `pwa`, `seo`), and share the live link from your portfolio — a new site ranks mostly on backlinks plus Search Console indexing.
 
 <br />
 
 ---
+
+<br />
 
 <a id="author"></a>
 ## 👨‍💻 Author
