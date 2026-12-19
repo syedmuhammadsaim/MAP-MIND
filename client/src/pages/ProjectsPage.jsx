@@ -21,6 +21,7 @@ import {
   X
 } from 'lucide-react';
 import ConfirmDialog from '../components/ui/ConfirmDialog';
+import { useSeo } from '../hooks/useSeo';
 import Spinner from '../components/ui/Spinner';
 import { useToast } from '../components/ToastProvider';
 import {
@@ -81,6 +82,12 @@ function EmptyProjectsIllustration() {
 }
 
 export default function ProjectsPage() {
+  useSeo({
+    title: 'My Projects — MAP-MIND',
+    description:
+      'View, search, rename, duplicate, import and export your saved diagrams in the MAP-MIND guest workspace.',
+    path: '/projects'
+  });
   const navigate = useNavigate();
   const toast = useToast();
   const fileInputRef = useRef(null);

@@ -3,21 +3,110 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
+    <title>MAP-MIND — Turn Ideas Into Visual Plans with AI</title>
     <meta
       name="description"
-      content="MAP-MIND turns ideas, processes and study topics into editable visual diagrams with AI."
+      content="MAP-MIND turns ideas, processes and study topics into editable visual diagrams with AI. Generate flowcharts, mind maps, decision trees and study plans, then edit, save and export as PNG, SVG or PDF."
     />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="manifest" href="/manifest.json" />
+    <meta name="application-name" content="MAP-MIND" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#0b0b0f" />
+    <link rel="canonical" href="https://map-mind-production.up.railway.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MAP-MIND" />
+    <meta property="og:title" content="MAP-MIND — Turn Ideas Into Visual Plans with AI" />
+    <meta
+      property="og:description"
+      content="Describe a process, lesson or big idea in plain words. MAP-MIND draws a clear diagram you can edit, refine, save and export."
+    />
+    <meta property="og:url" content="https://map-mind-production.up.railway.app/" />
+    <meta property="og:image" content="https://map-mind-production.up.railway.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MAP-MIND — Turn ideas into visual plans with AI" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MAP-MIND — Turn Ideas Into Visual Plans with AI" />
+    <meta
+      name="twitter:description"
+      content="Describe a process, lesson or big idea in plain words. MAP-MIND draws a clear diagram you can edit, refine, save and export."
+    />
+    <meta name="twitter:image" content="https://map-mind-production.up.railway.app/og-image.png" />
+    <meta name="twitter:image:alt" content="MAP-MIND — Turn ideas into visual plans with AI" />
+
+    <!-- Icons and manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <title>MAP-MIND — Turn Ideas Into Visual Plans</title>
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://map-mind-production.up.railway.app/#website",
+            "url": "https://map-mind-production.up.railway.app/",
+            "name": "MAP-MIND",
+            "description": "MAP-MIND turns ideas, processes and study topics into editable visual diagrams with AI.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://map-mind-production.up.railway.app/#organization" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://map-mind-production.up.railway.app/#webapp",
+            "name": "MAP-MIND",
+            "url": "https://map-mind-production.up.railway.app/",
+            "description": "Generate flowcharts, mind maps, process diagrams, decision trees, study plans and project workflows from plain text with AI. Edit nodes and connections on a canvas, refine with an AI assistant, save projects in a guest workspace and export as PNG, SVG or PDF.",
+            "applicationCategory": "ProductivityApplication",
+            "operatingSystem": "Any modern web browser",
+            "browserRequirements": "Requires JavaScript. Works in Chrome, Edge, Firefox and Safari.",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Generate diagrams from text with AI",
+              "Flowcharts, mind maps, process diagrams, decision trees, study plans and project workflows",
+              "Visual canvas editor with undo and redo",
+              "AI assistant to improve or explain a diagram",
+              "Guest workspace to save, search, rename and duplicate projects",
+              "Export as PNG, SVG, PDF or project JSON"
+            ],
+            "publisher": { "@id": "https://map-mind-production.up.railway.app/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://map-mind-production.up.railway.app/#organization",
+            "name": "MAP-MIND Foundation",
+            "url": "https://map-mind-production.up.railway.app/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://map-mind-production.up.railway.app/icon-512.png",
+              "width": 512,
+              "height": 512
+            },
+            "sameAs": ["https://github.com/syedmuhammadsaim/MAP-MIND"]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

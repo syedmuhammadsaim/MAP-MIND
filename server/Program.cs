@@ -14,7 +14,16 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, relo
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection is not configured.");
 
-builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
+// Local development uses SQL Server. Production on Railway can use a file-based SQLite database.
+var useSqlite = !connectionString.Contains("Server=", StringComparison.OrdinalIgnoreCase)
+    && (connectionString.Contains("Data Source=", StringComparison.OrdinalIgnoreCase)
+        || connectionString.Contains("Filename=", StringComparison.OrdinalIgnoreCase));
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    if (useSqlite) options.UseSqlite(connectionString);
+    else options.UseSqlServer(connectionString);
+});
 
 builder.Services.AddScoped<IProjectService, ProjectService>();
 builder.Services.AddScoped<IAiDiagramService, AiDiagramService>();
@@ -76,9 +85,18 @@ builder.Services.AddRateLimiter(options =>
 
 var app = builder.Build();
 
+if (useSqlite)
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.EnsureCreatedAsync();
+}
+
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseCors("Client");
 app.UseRateLimiter();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.MapControllers();
 
 app.MapGet("/api/health", async (AppDbContext db, GeminiClient gemini, CancellationToken cancellationToken) =>
@@ -100,6 +118,16 @@ app.MapGet("/api/health", async (AppDbContext db, GeminiClient gemini, Cancellat
         aiConfigured = gemini.IsConfigured
     });
 });
+
+// Return JSON 404 for unknown API routes instead of the single-page app shell.
+app.Map("/api/{**path}", () => Results.NotFound(new { message = "The requested API endpoint was not found." }));
+
+// Serve the built React single-page app from wwwroot when it is present.
+var webRoot = app.Environment.WebRootPath ?? Path.Combine(app.Environment.ContentRootPath, "wwwroot");
+if (File.Exists(Path.Combine(webRoot, "index.html")))
+{
+    app.MapFallbackToFile("index.html");
+}
 
 app.Run();
 

@@ -20,6 +20,7 @@ import {
   Workflow
 } from 'lucide-react';
 import ExampleMiniDiagram from '../components/home/ExampleMiniDiagram';
+import { useSeo } from '../hooks/useSeo';
 import Spinner from '../components/ui/Spinner';
 import { generateDiagram, getHealth } from '../services/aiService';
 import {
@@ -119,6 +120,12 @@ const FEATURES = [
 const TYPE_VALUES = DIAGRAM_TYPES.map((type) => type.value);
 
 export default function HomePage() {
+  useSeo({
+    title: 'MAP-MIND — Turn Ideas Into Visual Plans with AI',
+    description:
+      'MAP-MIND turns ideas, processes and study topics into editable visual diagrams with AI. Generate flowcharts, mind maps, decision trees and study plans, then edit, save and export as PNG, SVG or PDF.',
+    path: '/'
+  });
   const navigate = useNavigate();
   const [prompt, setPrompt] = useState('');
   const [diagramType, setDiagramType] = useState('auto');

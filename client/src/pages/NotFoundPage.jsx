@@ -1,7 +1,15 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { useSeo } from '../hooks/useSeo';
 
 export default function NotFoundPage() {
+  useSeo({
+    title: 'Page not found — MAP-MIND',
+    description: 'The page you asked for could not be found. Return to MAP-MIND to turn an idea into an editable visual diagram.',
+    path: window.location.pathname,
+    robots: 'noindex, follow'
+  });
+
   return (
     <div className="notfound-page">
       <div className="container notfound-inner">

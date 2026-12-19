@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useSeo } from '../hooks/useSeo';
 import {
   ArrowUpRight,
   BookOpen,
@@ -49,6 +50,13 @@ const SAFEGUARDS = [
 ];
 
 export default function AboutPage() {
+  useSeo({
+    title: 'About MAP-MIND — AI Visual Planning Workspace',
+    description:
+      'Learn how MAP-MIND turns plain text into structured diagrams. See the six diagram types, the review-first AI assistant and the private guest workspace.',
+    path: '/about'
+  });
+
   return (
     <div className="about-page">
       <section className="about-hero">

@@ -3,18 +3,19 @@
 MAP-MIND turns ideas, processes and study topics into editable visual diagrams with AI.
 
 ## What it does
-- Generate flowcharts, mind maps, decision trees and study plans from a text prompt.
-- Edit diagrams on an interactive canvas (nodes, edges, labels, colors).
-- Improve or explain an existing diagram with AI.
-- Export diagrams as PNG or SVG.
-- Save and manage projects.
+- Generate flowcharts, mind maps, process diagrams, decision trees, study plans and project workflows from a text prompt.
+- Edit diagrams on an interactive canvas (nodes, edges, labels, colors) with undo and redo.
+- Improve or explain an existing diagram with the AI assistant; changes are reviewed before they apply.
+- Save, search, rename, duplicate, import and export projects in a guest workspace.
+- Export diagrams as PNG, SVG or PDF.
 
 ## Main pages
-- / : Home and diagram generator
-- /workspace : Interactive diagram editor
-- /projects : Saved projects
-- /about : About MAP-MIND
+- https://map-mind-production.up.railway.app/ : Home and diagram generator
+- https://map-mind-production.up.railway.app/workspace : Interactive diagram editor
+- https://map-mind-production.up.railway.app/projects : Saved projects
+- https://map-mind-production.up.railway.app/about : About MAP-MIND
 
 ## Notes
-- Diagrams are editable and exportable.
+- No sign-up is needed. Each browser gets its own guest workspace.
 - AI features require a configured Gemini API key on the server.
+- Source code: https://github.com/syedmuhammadsaim/MAP-MIND

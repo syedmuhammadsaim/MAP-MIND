@@ -21,6 +21,7 @@ import {
   X
 } from 'lucide-react';
 import Brand from '../components/Brand';
+import { useSeo } from '../hooks/useSeo';
 import Spinner from '../components/ui/Spinner';
 import { useToast } from '../components/ToastProvider';
 import { DiagramEditorContext } from '../components/workspace/DiagramEditorContext';
@@ -61,6 +62,12 @@ const PANEL_TABS = [
 ];
 
 function WorkspaceInner() {
+  useSeo({
+    title: 'Diagram Workspace — MAP-MIND',
+    description:
+      'Create and edit diagrams with AI in the MAP-MIND workspace. Add nodes, connect ideas, refine with the assistant and export as PNG, SVG or PDF.',
+    path: '/workspace'
+  });
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const toast = useToast();
