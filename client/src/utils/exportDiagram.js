@@ -166,7 +166,10 @@ export function buildDiagramSvg({ nodes = [], edges = [], title = 'Untitled diag
     const source = byId.get(String(edge.source));
     const target = byId.get(String(edge.target));
     if (!source || !target || source.id === target.id) continue;
-    const geometry = edgeGeometry(source, target);
+    const geometry = edgeGeometry(
+      { ...source, x: source.x + offsetX, y: source.y + offsetY },
+      { ...target, x: target.x + offsetX, y: target.y + offsetY }
+    );
     svg += `<path d="${geometry.path}" fill="none" stroke="${EDGE_COLOR}" stroke-width="2.2" stroke-linecap="round" marker-end="url(#mm-arrow)"/>\n`;
 
     const label = String(edge.data?.label ?? edge.label ?? '').trim();
